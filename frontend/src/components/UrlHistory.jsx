@@ -286,6 +286,8 @@ const styles = {
     whiteSpace: "nowrap",
     overflow: "hidden",
     textOverflow: "ellipsis",
+    minWidth: 0,
+    flex: 1,
   },
   metaRow: {
     display: "flex",

@@ -221,11 +221,11 @@ export default function App() {
         {currentView === "dashboard" && (
           <div style={styles.dashboardContainer}>
             {/* Ambient Tagline Banners */}
-            <div style={styles.heroSection}>
-              <h1 style={styles.heroTitle}>
+            <div style={styles.heroSection} className="hero-section">
+              <h1 style={styles.heroTitle} className="hero-title">
                 Make Links <span className="gradient-text">Blazing Fast</span>
               </h1>
-              <p style={styles.heroSubtitle}>
+              <p style={styles.heroSubtitle} className="hero-subtitle">
                 Create custom shortened URLs, manage redirects instantly, and monitor comprehensive browser and referral analytics.
               </p>
             </div>

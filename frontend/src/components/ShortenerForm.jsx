@@ -76,7 +76,7 @@ export default function ShortenerForm({ onShortenSuccess, backendUrl, user, show
   };
 
   return (
-    <div className="glass-panel" style={styles.container}>
+    <div className="glass-panel form-card" style={styles.container}>
       {!result ? (
         // Shortener Form
         <form onSubmit={handleSubmit} style={styles.form}>
@@ -195,7 +195,6 @@ export default function ShortenerForm({ onShortenSuccess, backendUrl, user, show
 
 const styles = {
   container: {
-    padding: "32px",
     width: "100%",
   },
   form: {
@@ -279,6 +278,8 @@ const styles = {
   },
   aliasInput: {
     flex: 1,
+    width: "100%",
+    minWidth: 0,
     padding: "11px 14px",
     borderTopLeftRadius: 0,
     borderBottomLeftRadius: 0,
@@ -336,6 +337,8 @@ const styles = {
     overflow: "hidden",
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
+    minWidth: 0,
+    flex: 1,
   },
   copyBtn: {
     background: "rgba(255, 255, 255, 0.06)",

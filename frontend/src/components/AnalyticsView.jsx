@@ -78,7 +78,7 @@ export default function AnalyticsView({ shortId, onBack, backendUrl, showToast }
       </button>
 
       {/* Link Info Card */}
-      <div className="glass-panel" style={styles.infoCard}>
+      <div className="glass-panel analytics-card" style={styles.infoCard}>
         <div style={styles.infoHead}>
           <div style={styles.titleGroup}>
             <BarChart3 size={24} color="var(--primary)" />
@@ -86,13 +86,13 @@ export default function AnalyticsView({ shortId, onBack, backendUrl, showToast }
           </div>
           <span style={styles.dateLabel}>Created {new Date(createdAt).toLocaleDateString()}</span>
         </div>
-        <div style={styles.urlRow}>
+        <div style={styles.urlRow} className="analytics-url-row">
           <span style={styles.urlSub}>Short link:</span>
           <a href={`${backendUrl}/${shortId}`} target="_blank" rel="noopener noreferrer" style={styles.shortUrl}>
             {`${backendUrl}/${shortId}`}
           </a>
         </div>
-        <div style={styles.urlRow}>
+        <div style={styles.urlRow} className="analytics-url-row">
           <span style={styles.urlSub}>Original URL:</span>
           <span style={styles.originalUrl} title={originalUrl}>{originalUrl}</span>
         </div>
@@ -117,7 +117,7 @@ export default function AnalyticsView({ shortId, onBack, backendUrl, showToast }
       </div>
 
       {/* Timeline Chart */}
-      <div className="glass-panel" style={styles.chartPanel}>
+      <div className="glass-panel analytics-card" style={styles.chartPanel}>
         <h3 style={styles.chartTitle}>Click Activity Timeline</h3>
         {timelineEntries.length === 0 ? (
           <div style={styles.emptyChart}>No redirect clicks recorded yet. Click statistics will populate in real time.</div>
@@ -202,7 +202,7 @@ export default function AnalyticsView({ shortId, onBack, backendUrl, showToast }
       <div style={styles.breakdownGrid}>
         
         {/* Referrers */}
-        <div className="glass-panel" style={styles.breakdownCard}>
+        <div className="glass-panel analytics-card" style={styles.breakdownCard}>
           <div style={styles.breakdownHeader}>
             <Globe size={18} color="var(--primary)" />
             <h4 style={styles.breakdownTitle}>Referrer Channels</h4>
@@ -230,7 +230,7 @@ export default function AnalyticsView({ shortId, onBack, backendUrl, showToast }
         </div>
 
         {/* Devices */}
-        <div className="glass-panel" style={styles.breakdownCard}>
+        <div className="glass-panel analytics-card" style={styles.breakdownCard}>
           <div style={styles.breakdownHeader}>
             <Laptop size={18} color="var(--accent-blue)" />
             <h4 style={styles.breakdownTitle}>Device Categories</h4>
@@ -254,7 +254,7 @@ export default function AnalyticsView({ shortId, onBack, backendUrl, showToast }
         </div>
 
         {/* Browsers */}
-        <div className="glass-panel" style={styles.breakdownCard}>
+        <div className="glass-panel analytics-card" style={styles.breakdownCard}>
           <div style={styles.breakdownHeader}>
             <Chrome size={18} color="var(--accent-purple)" />
             <h4 style={styles.breakdownTitle}>Top Web Browsers</h4>
@@ -282,7 +282,7 @@ export default function AnalyticsView({ shortId, onBack, backendUrl, showToast }
         </div>
 
         {/* Operating Systems */}
-        <div className="glass-panel" style={styles.breakdownCard}>
+        <div className="glass-panel analytics-card" style={styles.breakdownCard}>
           <div style={styles.breakdownHeader}>
             <Laptop size={18} color="var(--secondary)" />
             <h4 style={styles.breakdownTitle}>Operating Systems</h4>
@@ -355,7 +355,6 @@ const styles = {
     transition: "color 0.2s ease",
   },
   infoCard: {
-    padding: "24px 28px",
     display: "flex",
     flexDirection: "column",
     gap: "12px",
@@ -448,7 +447,6 @@ const styles = {
     border: "1px solid var(--border-muted)",
   },
   chartPanel: {
-    padding: "28px",
     display: "flex",
     flexDirection: "column",
     gap: "20px",
@@ -495,7 +493,6 @@ const styles = {
     gap: "20px",
   },
   breakdownCard: {
-    padding: "24px",
     display: "flex",
     flexDirection: "column",
     gap: "18px",

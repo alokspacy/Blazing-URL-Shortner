@@ -326,7 +326,7 @@ export default function AuthCard({ onAuthSuccess, onBack, backendUrl, showToast 
       </button>
 
       {/* Glassmorphic Panel */}
-      <div className="glass-panel" style={styles.card}>
+      <div className="glass-panel auth-card-panel" style={styles.card}>
         
         {/* State 1 & 2: LOGIN / REGISTER FORMS */}
         {(mode === "login" || mode === "register") && (
@@ -660,7 +660,6 @@ const styles = {
   card: {
     width: "100%",
     maxWidth: "440px",
-    padding: "36px",
     display: "flex",
     flexDirection: "column",
   },
