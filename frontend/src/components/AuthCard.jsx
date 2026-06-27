@@ -157,7 +157,12 @@ export default function AuthCard({ onAuthSuccess, onBack, backendUrl, showToast 
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "Failed to send OTP");
         
-        showToast("Verification code dispatched! Please check your console.", "info");
+        showToast(
+          data.mode === "production" 
+            ? "Verification code sent to your email!" 
+            : "Verification code dispatched! Please check your console.", 
+          "info"
+        );
         setResendTimer(45);
         setMode("signup_otp");
       } catch (err) {
@@ -218,7 +223,12 @@ export default function AuthCard({ onAuthSuccess, onBack, backendUrl, showToast 
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Password reset failed");
 
-      showToast("Reset OTP dispatched! Please check your console.", "info");
+      showToast(
+        data.mode === "production" 
+          ? "Reset OTP sent to your email!" 
+          : "Reset OTP dispatched! Please check your console.", 
+        "info"
+      );
       setResendTimer(45);
       setMode("reset_otp");
     } catch (err) {

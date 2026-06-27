@@ -3,6 +3,7 @@ import jwt from "jsonwebtoken";
 import fs from "fs";
 import { userDAO } from "../dao/user.dao.js";
 import { otpDAO } from "../dao/otp.dao.js";
+import { sendSignupEmail, sendPasswordResetEmail } from "../services/email.service.js";
 
 // Helper to sign JWT token
 function signToken(userId, email) {
@@ -58,12 +59,21 @@ export async function sendSignupOtp(req, res) {
     // Save OTP & hashed password pending validation
     otpDAO.saveOtp({ email, otp, type: "signup", pendingPassword: hashedPassword });
 
-    // Print OTP in terminal console
-    logOtpToConsole(email, otp, "signup");
+    // Attempt to send real email via Brevo
+    const emailSent = await sendSignupEmail(email, otp);
+
+    if (emailSent) {
+      console.log(`✉️ Signup OTP successfully sent via Brevo to ${email}`);
+    } else {
+      // Fallback: print to console & file if Brevo is not configured or fails
+      console.log("ℹ️ Brevo email service bypassed or failed. Falling back to local console/file logging.");
+      logOtpToConsole(email, otp, "signup");
+    }
 
     return res.json({
-      message: "Verification OTP code sent to your email",
-      email
+      message: emailSent ? "Verification OTP code sent to your email" : "Verification OTP code generated (Development Mode)",
+      email,
+      mode: emailSent ? "production" : "development"
     });
   } catch (error) {
     console.error("sendSignupOtp error:", error);
@@ -125,12 +135,21 @@ export async function forgotPassword(req, res) {
     // Save OTP
     otpDAO.saveOtp({ email, otp, type: "reset" });
 
-    // Print OTP in console
-    logOtpToConsole(email, otp, "reset");
+    // Attempt to send real email via Brevo
+    const emailSent = await sendPasswordResetEmail(email, otp);
+
+    if (emailSent) {
+      console.log(`✉️ Password reset OTP successfully sent via Brevo to ${email}`);
+    } else {
+      // Fallback: print to console & file if Brevo is not configured or fails
+      console.log("ℹ️ Brevo email service bypassed or failed. Falling back to local console/file logging.");
+      logOtpToConsole(email, otp, "reset");
+    }
 
     return res.json({
-      message: "Password reset OTP sent successfully",
-      email
+      message: emailSent ? "Password reset OTP sent successfully" : "Password reset OTP generated (Development Mode)",
+      email,
+      mode: emailSent ? "production" : "development"
     });
   } catch (error) {
     console.error("forgotPassword error:", error);
